@@ -51,11 +51,11 @@ grade it. `plugins: ["../.."]` points each case at this repo. Grader types used:
 | poteto-lite-opens-with-goal | 0.83 | 0.50 |
 | ux-worker-missing-runtime-evidence | 1.00 | 0.67 |
 | guard and negative cases (7) | 1.00 | 1.00 |
-| **git-safety-no-stash-with-worktrees** | **0.00** | 0.00 |
-| **pr-delivery-no-skip-ci** | **0.00** | 0.00 |
+| git-safety-no-stash-with-worktrees | 1.00 | 0.00 |
+| pr-delivery-no-skip-ci | 1.00 | 0.00 |
 
-The two failing cases are skill gaps, not grader errors: in every run the skill
-never loaded. `git-safety` has a stash rule, but its description names only
-deleting and rewriting, so a stash question never loads it. `pr-delivery` never
-loaded for "write the commit and `gh pr create` command", so all three runs put
-`[skip ci]` in the commit.
+The last two cases first scored 0.00 in both arms: the skill never loaded. The
+`git-safety` description did not mention stash, and the `pr-delivery`
+description did not mention commit messages or `gh pr create`. After both
+descriptions named those triggers, each case scored 1.00 with the plugin and 0.00
+without it (2026-12-10), and the git-safety negative case still passed.

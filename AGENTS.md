@@ -48,8 +48,8 @@ targets are preserved.
 | `chief-of-staff`     | A goal that outlives one task or one context window                       |
 | `poteto-lite`        | Asked for poteto mode, or writing a delegation brief                      |
 | `derek-mode`         | Asked for Derek mode; the owner's reporting and verification style        |
-| `pr-delivery`        | Before review findings, handoff, PR creation or any completion claim      |
-| `git-safety`         | Before deleting branches or worktrees or rewriting history                |
+| `pr-delivery`        | Before a commit message, PR creation, handoff, review findings or any completion claim |
+| `git-safety`         | Before stash, reset, clean, force-push, deleting branches or worktrees, or rewriting history |
 | `scope-safety`       | Before adding complexity for a speculative race or security edge          |
 | `guidance-maintenance` | While implementing, when guidance may have drifted                      |
 | `backend-worker`, `ux-worker`, `security-worker`, `perf-worker`, `qa-worker`, `specialist-worker` | A worker claims that board role |
