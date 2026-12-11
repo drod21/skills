@@ -1,6 +1,6 @@
 ---
 name: git-safety
-description: Use before deleting branches or worktrees, rewriting remote history, or running any git command that discards work.
+description: Use before git stash, reset, clean, force-push, deleting branches or worktrees, rewriting history, or any git command that could discard or hide work.
 user-invocable: false
 ---
 
