@@ -14,7 +14,8 @@
     "test:team-tasks": "vitest run scripts/team-tasks",
     "test:board": "vitest run scripts/team-board scripts/team-review scripts/team-tasks",
     "test:app": "pnpm --filter @derek-skills/board test",
-    "board:dev": "pnpm --filter @derek-skills/board dev"
+    "board:dev": "pnpm --filter @derek-skills/board dev",
+    "eval": "claude plugin eval . -j 8 --scaffold --allow-tools Edit Write --no-publish --max-cost-usd 15"
   },
   "dependencies": {
     "@typesafe-ai/sdk": "^0.7.0",

@@ -18,6 +18,7 @@ CLAUDE.md              imports AGENTS.md for Claude Code
 skills/<name>/SKILL.md one skill per directory (frontmatter: name, description)
 agents/*.md            Claude Code subagent definitions (adversary, call-sites, test-runner)
 scripts/               board + Jev scripts and their tests (Node 22.18+, ESM, flat)
+evals/                 skill behavior evals for `claude plugin eval` (see evals/README.md)
 apps/board/            kanban web app over the board (TanStack Start, loopback only); own package.json
 bin/link-skills.sh     copy skills into a project's .agents and symlink .claude (dry run by default)
 ```
@@ -173,6 +174,10 @@ simply never uses those fields.
   pnpm test:app        # kanban web app unit tests
   node scripts/verify-team-review.mjs
   ```
+
+  After changing a skill's description or rules, run its evals
+  (`pnpm eval --tag <skill>`, see `evals/README.md`). They call the real model
+  and cost money, so they are not part of `pnpm test`.
 
 - **Skills.** One directory per skill with `SKILL.md` whose frontmatter has `name`
   (matching the directory) and a `description` that says when to load it. Put long
