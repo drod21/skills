@@ -33,8 +33,8 @@ review that does end on FAIL, or with findings and no push, is unfinished.
 Send the same reviewer back to fix and push, with the PR branch checkout path
 when it runs in a shared checkout. Do not start a builder fix round for it.
 When a PR narrows its review, so that only some findings block, the reviewer
-fixes those findings in the same round and lists the rest as follow-ups. A
-narrowed round still never ends on FAIL.
+still fixes every finding with frequency >= 1 in the same round and lists only
+frequency-0 comments as follow-ups. A narrowed round still never ends on FAIL.
 
 Reviewers and adversaries review the pinned diff and directly fix qualifying
 issues within their assigned file ownership. The goal is to check the diff against

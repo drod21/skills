@@ -10,8 +10,8 @@
 
 Review the net diff `<base>...<head>` for standards and bugs, not nits; fix,
 push. First check: `git log -p <test commit>..<head> -- <locked files>` shows only
-lead test-worker commits. Read `git diff -U10` only. You may run tests; add them
-in new files.
+lead test-worker commits. Read `git diff -U10`, not whole files. You may run
+tests; add them in new files.
 
 1. Score each comment: conditions, frequency 0-10, impact 1-10, evidence; no
    conditions means frequency 0.

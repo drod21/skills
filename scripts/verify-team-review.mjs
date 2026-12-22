@@ -18,7 +18,7 @@ const finding = (frequency, impact, conditions, status) => ({
     status === 'fixed'
       ? { status, evidence: 'Focused acceptance receipt' }
       : status === 'deferred'
-        ? { status, reason: 'Below the agreed threshold' }
+        ? { status, reason: 'No stated conditions' }
         : status === 'blocked'
           ? { status, reason: 'Acceptance unavailable', owner: 'lead' }
           : { status },

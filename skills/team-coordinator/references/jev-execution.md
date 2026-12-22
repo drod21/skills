@@ -198,7 +198,7 @@ Selection, filtering and progress patterns, all within the authorized task:
   Ask whether headings match the body and whether the page answers its intended
   question. The agent writes revisions; code checks metadata, links and schema.
   Semantic judgments are editorial evidence, not measured rankings. Apply the
-  review threshold to proposed fixes.
+  review fix rule to proposed fixes.
 - **Batch related judgments.** Prefer one bounded state with multiple typed
   questions over re-sending the same artifact for each question. Use
   `jev-batch.ts` for multiple questions and `jev-select.ts` for filtering or
