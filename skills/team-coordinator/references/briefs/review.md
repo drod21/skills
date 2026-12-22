@@ -8,16 +8,16 @@
 - Never read `.env*` or credentials; ask the lead for what you need instead.
 - Board acceptance: {{accept}}
 
-Review the net diff `<base>...<head>`, fix what you find, push. First check:
-`git log -p <test commit>..<head> -- <locked files>` shows only the lead's
-test-worker commits. Read `git diff -U10`, not whole files. New tests go in new
-files; CI runs suites.
+Review the net diff `<base>...<head>` for standards and bugs, not nits; fix,
+push. First check: `git log -p <test commit>..<head> -- <locked files>` shows only
+lead test-worker commits. Read `git diff -U10`, not whole files. You may run
+tests; add them in new files.
 
 1. Score each comment: conditions, frequency 0-10, impact 1-10, evidence; no
    conditions means frequency 0.
 2. Check facts in source, then `jev-ask.ts`/`jev-decide.ts`; keep input and result.
-3. Each round, fix only when frequency x impact >= 20, or frequency >= 1 and impact >= 8.
-   Report each unfixed comment (conditions, scores, Jev, why).
+3. Each round, fix every finding with frequency >= 1.
+   Report unfixed comments (conditions, scores, Jev, why).
 
 Submit `node {{board}} review {{id}} <findings.json> --by <owner>`. Never end on
 FAIL: end with `PASS at <head you pushed>`, or `BLOCKED at <head>: <item>` for an

@@ -438,11 +438,11 @@ describe('brief', () => {
     expect(fromHold).toContain('first available terra_patch entry')
   })
 
-  it('puts the scoring instructions and the fix threshold in a review brief', () => {
+  it('puts the scoring instructions and the fix rule in a review brief', () => {
     seed(task(1, { role: 'qa-worker' }))
     const result = cli('brief', '1', '--kind', 'review')
     expect(result.status, result.stderr).toBe(0)
-    expect(result.stdout).toContain('frequency x impact >= 20')
+    expect(result.stdout).toContain('fix every finding with frequency >= 1')
     expect(result.stdout).toContain('frequency 0')
     expect(result.stdout).toContain('jev-ask.ts')
   })

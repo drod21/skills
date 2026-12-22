@@ -28,7 +28,7 @@ function finding(frequency: number, impact: number, status = 'pending') {
       status === 'fixed'
         ? { status, evidence: 'test passed' }
         : status === 'deferred'
-          ? { status, reason: 'Below threshold' }
+          ? { status, reason: 'No stated conditions' }
           : { status },
   }
 }
@@ -37,10 +37,10 @@ describe('scored reviews', () => {
   it('enforces all frequency/impact boundaries and normalizes unknown conditions', () => {
     for (let f = 0; f <= 10; f++)
       for (let i = 1; i <= 10; i++) {
-        const qualifies = f * i >= 20 || (f >= 1 && i >= 8)
+        const qualifies = f >= 1
         const status = qualifies ? 'fixed' : 'deferred'
         expect(parseReview({ findings: [finding(f, i, status)] }).findings[0].disposition.status).toBe(status)
-        expect(() => parseReview({ findings: [finding(f, i, qualifies ? 'deferred' : 'fixed')] })).toThrow(/threshold/)
+        expect(() => parseReview({ findings: [finding(f, i, qualifies ? 'deferred' : 'fixed')] })).toThrow(/frequency/)
       }
     expect(
       parseReview({ findings: [{ ...finding(10, 10, 'deferred'), conditions: null }] }).findings[0].frequency,
@@ -53,16 +53,16 @@ describe('scored reviews', () => {
     const task = addTask(board, { role: 'lead', title: 'Review', review: true })
     claimTask(board, 'lead', 'reviewer', { id: task.id })
     expect(() => doneTask(board, task.id, { owner: 'reviewer' })).toThrow(/WithoutReview/)
-    recordReview(board, task.id, { findings: [finding(1, 7)] }, 'reviewer')
+    recordReview(board, task.id, { findings: [finding(0, 7)] }, 'reviewer')
     expect(doneBlockers(task).join(' ')).toContain('UnresolvedReview')
     expect(() => recordReview(board, task.id, { findings: [] }, 'reviewer')).toThrow(/retain/)
     expect(() => recordReview(board, task.id, { findings: [finding(0, 1, 'deferred')] }, 'reviewer')).toThrow(
       /preserve/,
     )
-    recordReview(board, task.id, { findings: [finding(1, 7, 'deferred')] }, 'reviewer')
+    recordReview(board, task.id, { findings: [finding(0, 7, 'deferred')] }, 'reviewer')
     doneTask(board, task.id, { owner: 'reviewer' })
     expect(task.completionReport.unfixed).toHaveLength(1)
-    expect(reviewReport(task).unfixed[0]).toMatchObject({ frequency: 1, impact: 7, product: 7, qualifies: false })
+    expect(reviewReport(task).unfixed[0]).toMatchObject({ frequency: 0, impact: 7, product: 0, qualifies: false })
   })
 
   it('requires owner submission and allows an explicit clean review', () => {

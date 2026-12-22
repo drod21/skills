@@ -18,16 +18,16 @@ const finding = (frequency, impact, conditions, status) => ({
     status === 'fixed'
       ? { status, evidence: 'Focused acceptance receipt' }
       : status === 'deferred'
-        ? { status, reason: 'Below the agreed threshold' }
+        ? { status, reason: 'No stated conditions' }
         : status === 'blocked'
           ? { status, reason: 'Acceptance unavailable', owner: 'lead' }
           : { status },
 })
 
 // Independent oracle: do not call needsFix, reviewBlockers, or doneBlockers here.
-const qualifies = (frequency, impact) => frequency > 0 && (impact >= 8 || frequency * impact >= 20)
-const allowedDisposition = (frequency, impact, status) =>
-  qualifies(frequency, impact) ? status !== 'deferred' : status === 'deferred' || status === 'pending'
+const qualifies = (frequency) => frequency > 0
+const allowedDisposition = (frequency, status) =>
+  qualifies(frequency) ? status !== 'deferred' : status === 'deferred' || status === 'pending'
 
 let matrixCases = 0
 for (let frequency = 0; frequency <= 10; frequency++) {
@@ -39,10 +39,10 @@ for (let frequency = 0; frequency <= 10; frequency++) {
         try {
           parsed = parseReview({ findings: [finding(frequency, impact, conditions, status)] })
         } catch (error) {
-          assert.equal(allowedDisposition(expectedFrequency, impact, status), false, error.message)
+          assert.equal(allowedDisposition(expectedFrequency, status), false, error.message)
         }
         if (parsed) {
-          assert.equal(allowedDisposition(expectedFrequency, impact, status), true)
+          assert.equal(allowedDisposition(expectedFrequency, status), true)
           assert.equal(parsed.findings[0].frequency, expectedFrequency)
         }
         matrixCases++
@@ -93,11 +93,11 @@ function checkPayload(basis) {
   })
 }
 
-function expectedReviewAcceptance(action, hasFinding, frequency, impact) {
+function expectedReviewAcceptance(action, hasFinding, frequency) {
   if (action === 'stranger') return false
   if (action === 'clean') return !hasFinding
   if (action === 'change-score') return false
-  return allowedDisposition(frequency, impact, action)
+  return allowedDisposition(frequency, action)
 }
 
 function reviewOperation(next, action, sample) {
@@ -110,7 +110,7 @@ function reviewOperation(next, action, sample) {
   return {
     kind: 'review',
     normalizedFrequency,
-    expected: expectedReviewAcceptance(action, hasFinding, normalizedFrequency, sample.impact),
+    expected: expectedReviewAcceptance(action, hasFinding, normalizedFrequency),
     run: () =>
       recordReview(
         next.board,
@@ -220,7 +220,8 @@ function key(state) {
 }
 
 for (const sample of [
-  { frequency: 1, impact: 7, conditions: 'When the flow runs' },
+  { frequency: 0, impact: 10, conditions: 'When the flow runs' },
+  { frequency: 1, impact: 1, conditions: 'When the flow runs' },
   { frequency: 1, impact: 8, conditions: 'When the flow runs' },
   { frequency: 2, impact: 10, conditions: 'When the flow runs' },
   { frequency: 10, impact: 10, conditions: null },

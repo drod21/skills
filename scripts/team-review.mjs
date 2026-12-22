@@ -38,9 +38,9 @@ export function parseReview(value) {
     if (finding.conditions === null) finding.frequency = 0
     const qualifies = needsFix(finding)
     if (!qualifies && finding.disposition.status !== 'deferred' && finding.disposition.status !== 'pending')
-      throw new Error(`finding ${finding.id} is below the fix threshold; leave it deferred`)
+      throw new Error(`finding ${finding.id} has frequency 0 (no stated conditions); leave it deferred`)
     if (qualifies && finding.disposition.status === 'deferred')
-      throw new Error(`finding ${finding.id} meets the fix threshold; fix it or record its blocker`)
+      throw new Error(`finding ${finding.id} is real (frequency >= 1); fix it or record its blocker`)
   }
   return review
 }

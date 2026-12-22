@@ -1644,7 +1644,7 @@ export function doneBlockers(task) {
 }
 
 export function needsFix(finding) {
-  return finding.frequency * finding.impact >= 20 || (finding.frequency >= 1 && finding.impact >= 8)
+  return finding.frequency >= 1
 }
 
 export function reviewBlockers(task) {
