@@ -15,8 +15,9 @@ names one (report each violation in changed lines as blocking, and state in the
 verdict that you checked it).
 
 Score every finding: concrete conditions, frequency 0-10, impact 1-10, evidence,
-rationale. Fix a finding only when frequency x impact >= 20, or frequency >= 1 and
-impact >= 8, inside your assigned files. Do not execute tests. Locked tests change
+rationale. Fix every real finding (frequency >= 1) inside your assigned files. Without
+statable conditions a finding is frequency 0: report it, do not fix it. You may run tests to verify
+correctness. Do not report nits or unrelated issues. Locked tests change
 only through a lead-assigned test worker; you may add tests in new files.
 
 Reply with PASS or BLOCK, the head SHA, file:line findings with scores, every

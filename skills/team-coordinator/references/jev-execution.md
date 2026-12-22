@@ -124,8 +124,8 @@ and `disposition`. Unknown conditions normalize frequency to 0.
 `{ "status": "unavailable", "evidence": "<failure-evidence>" }`.
 `disposition` is `pending`, `fixed` with `evidence`, `deferred` with `reason`,
 or `blocked` with `reason` and `owner`, always in an object with a `status` field.
-Only qualifying findings may be fixed; only findings below the agreed threshold
-may be deferred. Pending and blocked findings prevent `done`, even with
+Only findings with frequency >= 1 may be fixed; only frequency-0 findings may be
+deferred. Pending and blocked findings prevent `done`, even with
 `--force`. Subsequent submissions must retain every previous finding ID and
 its comment, conditions, scores, and rationale; only disposition and cross-check
 may change. Correct a mistaken submitted finding through the lead's task

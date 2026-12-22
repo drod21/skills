@@ -8,7 +8,7 @@ area lead; the chief of staff queues only decisions the human must make.
 Use this workflow for PR reviewers and adversaries in Claude Code, Codex, Cursor
 or any harness with delegation. The coordinator owns the plan and integration;
 independent reviewers and helpers return evidence. Roles are portable
-instructions, not fixed model names. The scoring, Jev cross-check, fix threshold and
+instructions, not fixed model names. The scoring, Jev cross-check, fix rule and
 deferred-finding rules are the [review instructions](#review-instructions) below.
 
 ## Review instructions
@@ -37,11 +37,12 @@ fixes those findings in the same round and lists the rest as follow-ups. A
 narrowed round still never ends on FAIL.
 
 Reviewers and adversaries review the pinned diff and directly fix qualifying
-issues within their assigned file ownership. Do not assign them test execution,
-including after their fixes or on re-checks. They may inspect test source and add
+issues within their assigned file ownership. The goal is to check the diff against
+the coding standards and verify that it is correct, not to find nits or unrelated
+issues. They may run the tests that check the diff or their fixes, and may add
 tests in new files; locked tests change only through a test worker, and their
-first check is the tests-first gate. Assign test execution to a separate test
-worker or CI, in parallel with adversaries when safe or after review and before
+first check is the tests-first gate. Assign the full affected suites to a separate
+test worker or CI, in parallel with adversaries when safe or after review and before
 merge. The coordinator ensures required checks cover the final integrated
 revision (earlier results do not validate later edits); a designated fixer owns
 test and CI failures and integration conflicts. Give parallel adversaries
@@ -65,11 +66,11 @@ Include these three instructions in every reviewer brief, re-checks too:
    fix options. Include the conditions, scores, rationale and non-secret
    evidence. Retain the input and result or unavailability evidence and resolve
    disagreements through the escalation chain. Jev does not replace the
-   reviewer's scores, factual checks or the fix threshold.
-3. **Apply the fix threshold and report everything deferred.** Fix an issue only
-   when **frequency x impact >= 20**, or **frequency >= 1 and impact >= 8**.
-   Leave every other issue unfixed, including frequency-0 comments, on every
-   round: repeatedly fixing unlikely issues prevents convergence. In the
+   reviewer's scores, factual checks or the fix rule.
+3. **Fix everything real and report everything deferred.** Fix every issue with
+   **frequency >= 1**, whatever its impact: a standards violation or a defect
+   whose conditions you can state. The scores rank findings; they do not excuse
+   one. Leave only frequency-0 comments unfixed, on every round. In the
    completion report list every unfixed comment with its conditions (or
    explicitly unspecified), frequency, impact, product, Jev cross-check result
    or unavailability, and why it remains unfixed. State when there are none;
@@ -225,7 +226,7 @@ authorized, otherwise pass those requirements in the task brief. Keep Standards
 and Spec reviewers independent, with writable ownership to apply qualifying
 findings. Reviewers and adversaries inspect diffs and test source and may add
 tests in new files; locked tests change only through a lead-assigned test worker.
-Reviewers never execute tests, including on re-checks. Serialize overlapping edits
+Reviewers may run tests to verify the diff, including on re-checks. Serialize overlapping edits
 or assign disjoint files or authorized isolated checkouts with an integration
 owner. A separate test worker or CI runs affected checks in parallel when safe, or
 after adversaries finish and before merge. The designated fixer resolves test and

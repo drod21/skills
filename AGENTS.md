@@ -91,9 +91,8 @@ pass and never edit them. Only a lead-assigned test worker amends a locked test.
 
 **Review.** Reviewers fix what they find: a review ends with fixes committed and a
 PASS at the head the reviewer pushed. Review only the PR's net diff against a pinned
-base. Score each comment (conditions, frequency 0-10, impact 1-10); fix when
-frequency x impact >= 20 or frequency >= 1 and impact >= 8; report everything
-deferred. Reviewers do not run tests; a test worker or CI does, against the final
+base. Score each comment (conditions, frequency 0-10, impact 1-10); fix every
+real finding (frequency >= 1); report everything deferred. Reviewers may run tests to verify the diff; a test worker or CI runs the required checks, against the final
 integrated head. No pull request opens without an `adversary` PASS at its exact head;
 that PASS is the PR's one review unless the lead records a risk reason for another.
 
